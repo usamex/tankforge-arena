@@ -1,0 +1,5 @@
+export type Sound='shoot'|'impact'|'damage'|'shapeBreak'|'death'|'level'|'upgrade';
+export class AudioManager {
+  private context?:AudioContext;master=.6;effects=.7;muted=false;
+  play(sound:Sound){if(this.muted||this.master<=0||this.effects<=0)return;try{this.context??=new AudioContext();const now=this.context.currentTime,osc=this.context.createOscillator(),gain=this.context.createGain();const map:Record<Sound,[number,number,number]>={shoot:[150,75,.06],impact:[260,120,.04],damage:[95,55,.12],shapeBreak:[520,170,.16],death:[160,38,.42],level:[420,760,.25],upgrade:[310,620,.2]};const [start,end,duration]=map[sound];osc.type=sound==='death'?'sawtooth':'triangle';osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(20,end),now+duration);gain.gain.setValueAtTime(.08*this.master*this.effects,now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain).connect(this.context.destination);osc.start(now);osc.stop(now+duration);}catch{/* Audio is optional when browser policy blocks it. */}}
+}

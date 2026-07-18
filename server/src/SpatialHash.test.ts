@@ -1,0 +1,2 @@
+import { describe,expect,it } from 'vitest';import { SpatialHash } from './SpatialHash.js';
+describe('SpatialHash',()=>{it('returns nearby multi-cell entities once and excludes remote entities',()=>{const hash=new SpatialHash<{id:string;position:{x:number;y:number};radius:number}>(100),near={id:'near',position:{x:95,y:95},radius:20},far={id:'far',position:{x:800,y:800},radius:5};hash.rebuild([near,far]);expect(hash.queryCircle({x:100,y:100},30)).toEqual([near]);expect(hash.queryRect({x:0,y:0},{x:200,y:200})).toEqual([near]);});});
